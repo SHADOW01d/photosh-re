@@ -1,0 +1,43 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4" style="color: var(--primary-pink);">Welcome to PhotoShare</h1>
+        <p class="lead mb-5">Share your moments with the world</p>
+        
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a href="{% url 'signup' %}" class="btn btn-pink btn-lg px-4 gap-3">Sign Up</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-dark btn-lg px-4">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm" style="background-color: var(--light-pink);">
+            <div class="card-body text-center">
+                <h3 style="color: var(--dark-pink);">Trending Photos</h3>
+                <div class="row">
+                    {% for photo in trending_photos %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ photo.title }}" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ photo.title|truncatechars:15 }}</h5>
+                                <span class="heart">❤️ {{ photo.like_count }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-muted">No trending photos yet</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "gallery/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-pink text-white">
+                <h2>Welcome, {{ username }}! ❤️</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Start sharing your photos with the community</p>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+                    <a href="{% url 'upload_photo' %}" class="btn btn-pink btn-lg px-4">Upload Photo</a>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
